@@ -1,0 +1,87 @@
+.add-product-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f5ecd7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-product-form {
+  background: #fff;
+  padding: 2.5rem 2rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 32px rgba(60, 72, 100, 0.13);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.add-product-form input[type="text"],
+.add-product-form input[type="number"],
+.add-product-form input[type="file"],
+.add-product-form textarea,
+.add-product-form select {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 0.7rem;
+  font-size: 1rem;
+  background: #f9fafb;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.add-product-form input[type="text"]:focus,
+.add-product-form input[type="number"]:focus,
+.add-product-form textarea:focus,
+.add-product-form select:focus {
+  border-color: #B88E2F;
+  box-shadow: 0 0 0 2px #b88e2f33;
+}
+
+.add-product-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.add-product-form button {
+  background: linear-gradient(90deg, #B88E2F 0%, #e6c77c 100%);
+  color: #fff;
+  border: none;
+  border-radius: 0.7rem;
+  padding: 0.85rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(184, 142, 47, 0.08);
+  letter-spacing: 0.5px;
+}
+
+.add-product-form button:hover {
+  background: linear-gradient(90deg, #a07a27 0%, #B88E2F 100%);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.add-product-form select,
+.add-product-form input[type="file"] {
+  cursor: pointer;
+}
+
+.add-product-form input[type="file"] {
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+}
+
+.add-product-form option {
+  background: #f3f4f6;
+}
+
+@media (max-width: 500px) {
+  .add-product-form {
+    padding: 1.2rem 0.5rem;
+    max-width: 98vw;
+  }
+}
