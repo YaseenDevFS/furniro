@@ -3,9 +3,9 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import mongoose from 'mongoose';
 import Stripe from 'stripe';
-import userRoutes from '../backend/routes/userRoues.js'
-import productRoutes from '../backend/routes/productRoutes.js'
-import adminRoutes from '../backend/routes/adminRoutes.js'
+import userRoutes from './routes/userRoutes.js'
+import productRoutes from './routes/productRoutes.js'
+import adminRoutes from './routes/adminRoutes.js'
 dotenv.config()
 
 const app = express()
@@ -23,26 +23,49 @@ app.use('/api/products', productRoutes)
 app.use('/api/admin', adminRoutes)
 
 app.post("/create-checkout-session", async (req, res) => {
-  const { product } = req.body;
-  console.log("✅ Product received:", product);
+  const { product, cartItems } = req.body;
 
   try {
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
-      line_items: [
+    let line_items = [];
+
+    if (cartItems && cartItems.length > 0) {
+      // 🛒 حالة الـ Cart
+      line_items = cartItems.map((item) => ({
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: item.title,
+            images: [`https://furniro-backend-production.up.railway.app/${item.image}`],
+            description: item.description,
+          },
+          unit_amount: item.price * 10,
+        },
+        quantity: item.quantity || 1,
+      }));
+    } else if (product) {
+      // 🛍️ حالة المنتج الواحد
+      line_items = [
         {
           price_data: {
             currency: "usd",
             product_data: {
               name: product.title,
-              images: [`http://localhost:5000/${product.image}`],
+              images: [`https://furniro-backend-production.up.railway.app/${product.image}`],
+              description: product.description,
             },
-            unit_amount: product.price * 1, // <= هنا في احتمال كبير المشكلة
+            unit_amount: product.price * 10,
           },
-          quantity: 1,
+          quantity: product.quantity || 1,
         },
-      ],
+      ];
+    } else {
+      return res.status(400).json({ error: "No product or cartItems provided" });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ["card"],
       mode: "payment",
+      line_items,
       success_url: "http://localhost:5173/success",
       cancel_url: "http://localhost:5173/cancel",
     });

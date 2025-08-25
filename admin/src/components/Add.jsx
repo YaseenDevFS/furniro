@@ -22,7 +22,7 @@ const Add = () => {
         formData.append('rate', rate);
 
         try {
-            const res = await axios.post('http://localhost:5000/api/admin/products', formData, {
+            const res = await axios.post('https://furniro-backend-production.up.railway.app/api/admin/products', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
             console.log('Product added:', res.data);

@@ -8,7 +8,7 @@ const Products = () => {
   const [products, setProducts] = useState([])
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/products')
+    axios.get('https://furniro-backend-production.up.railway.app/api/products')
       .then(response => {
         setProducts(response.data);
       })
@@ -33,7 +33,7 @@ const Products = () => {
         <div className="products-list">
           {products.map((product) => (
             <div className='product-card' key={product.id}>
-              <img className='product-image' src={`http://localhost:5000/${product.image}`} alt={product.title} />
+              <img className='product-image' src={`https://furniro-backend-production.up.railway.app/${product.image}`} alt={product.title} />
               <div className="caption">
                 <h2>{product.title}</h2>
                 <p>{product.description}</p>
